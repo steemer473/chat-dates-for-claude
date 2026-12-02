@@ -1,0 +1,80 @@
+/* Chat Dates for claude.ai. Every rule targets only what this extension adds or marks
+   (.ccd-date, data-ccd, data-ccd-v, data-ccd-row), so turning it off restores the page exactly.
+   No claude.ai class names are used. */
+
+.ccd-date {
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 400;
+  opacity: 0.55;                 /* a muted version of the row's own text color: matches light and dark */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;          /* clicks, right-click and drag all land on the row as before */
+  user-select: none;
+  -webkit-mask-image: none !important;  /* claude.ai fades the end of row text; not the date */
+  mask-image: none !important;
+}
+
+/* Time appears on hover (or keyboard focus / selection in search). */
+.ccd-date .ccd-hover { display: none; }
+[data-ccd-row]:hover .ccd-date .ccd-hover,
+a[data-ccd]:hover .ccd-date .ccd-hover,
+a[data-ccd]:focus-visible .ccd-date .ccd-hover,
+[role="option"]:hover .ccd-search .ccd-hover,
+[role="option"][aria-selected="true"] .ccd-search .ccd-hover { display: inline; }
+[data-ccd-row]:hover .ccd-date .ccd-rest,
+a[data-ccd]:hover .ccd-date .ccd-rest,
+a[data-ccd]:focus-visible .ccd-date .ccd-rest,
+[role="option"]:hover .ccd-search .ccd-rest,
+[role="option"][aria-selected="true"] .ccd-search .ccd-rest { display: none; }
+
+/* ---------- Under the title (default) ---------- */
+/* The row grows to fit a second line, so the title keeps its full width. */
+a[data-ccd="below"] {
+  height: auto !important;
+  min-height: var(--df-row-h, 2rem);
+  padding-block: 5px;
+}
+[data-ccd-row="below"] {
+  height: auto !important;
+  min-height: var(--df-row-h, 2rem);
+}
+a[data-ccd="below"] .ccd-date { display: block; }
+/* Link laid out as a row (flex): stack the title and date inside the title block. */
+a[data-ccd="below"][data-ccd-v="flex"] > :has(> .ccd-date) {
+  display: flex !important;
+  flex-direction: column;
+  gap: 1px;
+}
+/* Link laid out as a block: the title is sized to fill the row; give it a normal line. */
+a[data-ccd="below"][data-ccd-v="block"] > :not(.ccd-date) { line-height: 20px; }
+
+/* ---------- Right of the title ---------- */
+a[data-ccd="right"] .ccd-date {
+  display: inline-block;
+  flex: none;
+  max-width: 60%;
+}
+a[data-ccd="right"][data-ccd-v="block"] {
+  display: flex !important;
+  align-items: center;
+  gap: 6px;
+}
+a[data-ccd="right"][data-ccd-v="block"] > :not(.ccd-date) {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* Leave room for the row's "…" button, which appears on hover. */
+[data-ccd-row]:hover a[data-ccd="right"] .ccd-date {
+  margin-inline-end: calc(var(--df-row-ctl, 1.5rem) + 2px);
+}
+
+/* ---------- Search results ---------- */
+.ccd-search {
+  flex: none;
+  margin-inline-start: 6px;
+}
