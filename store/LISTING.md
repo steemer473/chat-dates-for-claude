@@ -55,8 +55,7 @@ No, the extension uses no remote code. All JavaScript is packaged in the extensi
 - Check all three certifications: not sold to third parties; not used for unrelated purposes; not used for creditworthiness or lending.
 
 ## Privacy policy URL
-Host `store/privacy-policy.html` on your site, for example
-`https://levelplaydigital.com/chat-dates/privacy`, and paste that URL.
+https://levelplaydigital.com/chat-dates/privacy
 
 ## Store assets checklist
 - [ ] Icon 128×128: `icons/icon128.png`
